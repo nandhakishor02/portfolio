@@ -1,0 +1,994 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Nandhakishor T N - Information Technology Student, Aspiring Software Developer and Programmer. Explore my skills, projects and achievements.">
+<meta name="keywords" content="Nandhakishor, IT Student, Python, C++, Software Developer, Portfolio">
+<meta name="author" content="Nandhakishor T N">
+<title>Nandhakishor T N | Personal Portfolio</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --bg: #080808;
+    --card: #151515;
+    --text: #ffffff;
+    --muted: #a5a5a5;
+    --accent: #b6a0ff;
+    --border: #292929;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', Arial, sans-serif;
+    line-height: 1.7;
+    transition: 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 88%;
+    max-width: 1150px;
+    margin: auto;
+}
+
+header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    background: rgba(8,8,8,0.95);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+nav {
+    min-height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+.nav-links {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+.nav-links a {
+    font-size: 14px;
+    color: var(--muted);
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--accent);
+}
+
+.menu-btn {
+    display: none;
+    background: none;
+    color: white;
+    border: none;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+.theme-btn {
+    background: transparent;
+    color: white;
+    border: 1px solid var(--border);
+    padding: 8px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+section {
+    padding: 95px 0;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 34px;
+    margin-bottom: 45px;
+}
+
+.section-title span {
+    color: var(--accent);
+}
+
+/* HOME */
+
+.home {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding-top: 120px;
+}
+
+.home-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 50px;
+}
+
+.home-text {
+    max-width: 650px;
+}
+
+.home-text h3 {
+    color: var(--accent);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.home-text h1 {
+    font-size: clamp(38px, 6vw, 65px);
+    line-height: 1.2;
+    margin-bottom: 15px;
+}
+
+.home-text h2 {
+    font-size: 25px;
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.home-text p {
+    color: var(--muted);
+    margin-bottom: 28px;
+}
+
+.profile-img {
+    width: 310px;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 25px;
+    border: 3px solid var(--accent);
+    background: var(--card);
+}
+
+.btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 7px;
+    background: var(--accent);
+    color: #111;
+    font-weight: 600;
+    margin: 5px;
+    transition: 0.3s;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    opacity: 0.85;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--text);
+}
+
+/* ABOUT */
+
+.about {
+    background: #101010;
+}
+
+.about-content {
+    max-width: 850px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-content p {
+    color: var(--muted);
+    margin-bottom: 18px;
+}
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-top: 35px;
+}
+
+.education-card {
+    background: var(--card);
+    padding: 25px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.education-card h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.education-card p {
+    font-size: 14px;
+    margin: 0;
+}
+
+/* SKILLS */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.skill-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 25px;
+    border-radius: 12px;
+    transition: 0.3s;
+}
+
+.skill-card:hover,
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent);
+}
+
+.skill-card h3 {
+    color: var(--accent);
+    margin-bottom: 15px;
+}
+
+.skill-card p {
+    color: var(--muted);
+    margin: 8px 0;
+}
+
+.skill-bar {
+    height: 7px;
+    background: #333;
+    border-radius: 10px;
+    margin: 8px 0 16px;
+    overflow: hidden;
+}
+
+.skill-progress {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 10px;
+}
+
+/* PROJECTS */
+
+.projects {
+    background: #101010;
+}
+
+.project-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.project-img {
+    width: 100%;
+    height: 190px;
+    object-fit: cover;
+    background: #222;
+}
+
+.project-info {
+    padding: 22px;
+}
+
+.project-info h3 {
+    color: var(--accent);
+    margin-bottom: 10px;
+}
+
+.project-info p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 15px 0;
+}
+
+.tags span {
+    background: #292929;
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 5px;
+    font-size: 12px;
+}
+
+.project-links a {
+    color: var(--accent);
+    margin-right: 15px;
+    font-size: 14px;
+}
+
+/* CERTIFICATIONS */
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.certificate-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.certificate-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    background: #222;
+}
+
+.certificate-info {
+    padding: 20px;
+}
+
+.certificate-info h3 {
+    color: var(--accent);
+    font-size: 17px;
+}
+
+.certificate-info p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* ACHIEVEMENTS */
+
+.achievements {
+    background: #101010;
+}
+
+.timeline {
+    max-width: 750px;
+    margin: auto;
+    border-left: 2px solid var(--accent);
+    padding-left: 30px;
+}
+
+.timeline-item {
+    position: relative;
+    margin-bottom: 30px;
+    background: var(--card);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.timeline-item::before {
+    content: "";
+    position: absolute;
+    left: -39px;
+    top: 25px;
+    width: 14px;
+    height: 14px;
+    background: var(--accent);
+    border-radius: 50%;
+}
+
+.timeline-item h3 {
+    color: var(--accent);
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+/* EXPERIENCE */
+
+.experience-card {
+    max-width: 750px;
+    margin: auto;
+    padding: 30px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    text-align: center;
+}
+
+.experience-card h3 {
+    color: var(--accent);
+}
+
+.experience-card p {
+    color: var(--muted);
+}
+
+/* RESUME */
+
+.resume {
+    background: #101010;
+    text-align: center;
+}
+
+.resume-box {
+    max-width: 650px;
+    margin: auto;
+    padding: 35px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 15px;
+}
+
+.resume-box h3 {
+    font-size: 24px;
+    color: var(--accent);
+    margin-bottom: 12px;
+}
+
+.resume-box p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+/* CONTACT */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 35px;
+}
+
+.contact-info h3 {
+    color: var(--accent);
+    margin-bottom: 20px;
+}
+
+.contact-info p {
+    margin: 15px 0;
+    color: var(--muted);
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 15px;
+    border: 1px solid var(--border);
+    background: var(--card);
+    color: white;
+    border-radius: 7px;
+    font-family: inherit;
+    outline: none;
+}
+
+.contact-form input:focus,
+.contact-form textarea:focus {
+    border-color: var(--accent);
+}
+
+.contact-form textarea {
+    height: 140px;
+    resize: vertical;
+}
+
+.contact-form button {
+    border: none;
+    cursor: pointer;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #101010;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+}
+
+footer span {
+    color: var(--accent);
+}
+
+/* ANIMATIONS */
+
+.fade-in {
+    animation: appear 1s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* LIGHT THEME */
+
+body.light {
+    --bg: #f5f5f5;
+    --card: #ffffff;
+    --text: #171717;
+    --muted: #666666;
+    --accent: #6741c7;
+    --border: #dddddd;
+}
+
+body.light header,
+body.light .about,
+body.light .projects,
+body.light .achievements,
+body.light .resume,
+body.light footer {
+    background: #eeeeee;
+}
+
+body.light .theme-btn {
+    color: #111;
+}
+
+body.light .contact-form input,
+body.light .contact-form textarea {
+    color: #111;
+}
+
+body.light .tags span {
+    background: #eee;
+}
+
+/* RESPONSIVE DESIGN */
+
+@media(max-width: 850px) {
+
+    .nav-links {
+        display: none;
+        position: absolute;
+        top: 70px;
+        left: 0;
+        width: 100%;
+        background: var(--card);
+        flex-direction: column;
+        padding: 20px;
+        gap: 15px;
+        text-align: center;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .home-content {
+        flex-direction: column-reverse;
+        text-align: center;
+    }
+
+    .profile-img {
+        width: 230px;
+        height: 260px;
+    }
+
+    .education-grid,
+    .skills-grid,
+    .certificate-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 600px) {
+
+    .container {
+        width: 92%;
+    }
+
+    section {
+        padding: 75px 0;
+    }
+
+    .section-title {
+        font-size: 28px;
+    }
+
+    .home-text h1 {
+        font-size: 38px;
+    }
+
+    .home-text h2 {
+        font-size: 20px;
+    }
+
+    .education-grid,
+    .skills-grid,
+    .project-grid,
+    .certificate-grid,
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-img {
+        width: 200px;
+        height: 230px;
+    }
+
+    .resume-box {
+        padding: 22px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="container">
+        <nav>
+            <a href="#home" class="logo">NANDHA<span>.</span></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certifications">Certificates</a></li>
+                <li><a href="#achievements">Achievements</a></li>
+                <li><a href="#resume">Resume</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+
+            <div>
+                <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">☀</button>
+                <button class="menu-btn" onclick="toggleMenu()" aria-label="Toggle navigation">☰</button>
+            </div>
+        </nav>
+    </div>
+</header>
+
+
+<!-- HOME SECTION -->
+
+<section class="home" id="home">
+    <div class="container home-content fade-in">
+
+        <div class="home-text">
+            <h3>Hello, Welcome to My Portfolio!</h3>
+
+            <h1>I'm <span style="color:var(--accent)">Nandhakishor T N</span></h1>
+
+            <h2>Information Technology Student</h2>
+
+            <p>
+                I am a passionate Information Technology student at
+                KPR Institute of Engineering and Technology, interested
+                in programming, software development and emerging technologies.
+                I enjoy learning new concepts, solving problems and
+                building innovative projects.
+            </p>
+
+            <a href="#projects" class="btn">Explore My Projects</a>
+
+            <a href="resume.pdf" class="btn btn-outline" download>
+                Download Resume
+            </a>
+        </div>
+
+        <!-- Replace with your actual profile photograph -->
+
+        <img src="profile.jpeg"
+             alt="Nandhakishor T N Profile Photograph"
+             class="profile-img">
+
+    </div>
+</section>
+
+
+<!-- ABOUT SECTION -->
+
+<section class="about" id="about">
+    <div class="container">
+
+        <h2 class="section-title">About <span>Me</span></h2>
+
+        <div class="about-content">
+
+            <p>
+                I'm Nandhakishor T N, a first-year B.Tech Information
+                Technology student at KPR Institute of Engineering and
+                Technology. I have a strong interest in computer science,
+                programming and technology.
+            </p>
+
+            <p>
+                My programming journey started with Python and C++.
+                I continuously work on improving my technical knowledge,
+                logical thinking and problem-solving abilities through
+                practical projects and academic activities.
+            </p>
+
+            <p>
+                My career objective is to become a skilled software
+                developer and contribute to creating useful,
+                innovative and technology-driven solutions.
+            </p>
+
+            <p>
+                <strong>Strengths:</strong> Quick Learning, Creativity,
+                Teamwork, Problem Solving and Adaptability.
+            </p>
+
+            <p>
+                <strong>Interests:</strong> Programming, Software Development,
+                Gaming Technology, Artificial Intelligence and Drawing.
+            </p>
+
+        </div>
+
+        <div class="education-grid">
+
+            <div class="education-card">
+                <h3>B.Tech - Information Technology</h3>
+                <p>KPR Institute of Engineering and Technology</p>
+                <p>2026 - Present</p>
+                <p>First Year Student</p>
+            </div>
+
+            <div class="education-card">
+                <h3>Higher Secondary</h3>
+                <p>HSC Academic Qualification</p>
+                <p>Percentage: 91.8%</p>
+                <p>Marks: 551 / 600</p>
+            </div>
+
+            <div class="education-card">
+                <h3>SSLC</h3>
+                <p>Secondary School Qualification</p>
+                <p>Percentage: 92.8%</p>
+                <p>Marks: 464</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- SKILLS SECTION -->
+
+<section id="skills">
+    <div class="container">
+
+        <h2 class="section-title">My <span>Skills</span></h2>
+
+        <div class="skills-grid">
+
+            <div class="skill-card">
+                <h3>Programming Languages</h3>
+
+                <p>C++</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:75%"></div>
+                </div>
+
+                <p>Python</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:75%"></div>
+                </div>
+
+                <p>SQL</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:65%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Web Technologies</h3>
+
+                <p>HTML</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:70%"></div>
+                </div>
+
+                <p>CSS</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:60%"></div>
+                </div>
+
+                <p>JavaScript</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:45%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Software & Tools</h3>
+
+                <p>MATLAB</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:55%"></div>
+                </div>
+
+                <p>Git & GitHub</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:50%"></div>
+                </div>
+
+                <p>Arduino / ESP32</p>
+                <div class="skill-bar">
+                    <div class="skill-progress" style="width:60%"></div>
+                </div>
+            </div>
+
+            <div class="skill-card">
+                <h3>Soft Skills</h3>
+                <p>Teamwork</p>
+                <p>Communication</p>
+                <p>Problem Solving</p>
+                <p>Creative Thinking</p>
+                <p>Time Management</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Core Interests</h3>
+                <p>Software Development</p>
+                <p>Artificial Intelligence</p>
+                <p>Internet of Things</p>
+                <p>Gaming Technology</p>
+            </div>
+
+            <div class="skill-card">
+                <h3>Personal Strengths</h3>
+                <p>Self Learning</p>
+                <p>Adaptability</p>
+                <p>Consistency</p>
+                <p>Creative Thinking</p>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+
+<!-- PROJECTS SECTION -->
+
+<section class="projects" id="projects">
+    <div class="container">
+
+        <h2 class="section-title">My <span>Projects</span></h2>
+
+        <div class="project-grid">
+
+            <!-- PROJECT 1 -->
+
+            <div class="project-card">
+
+                <img src="smart-parking.jpeg"
+                     alt="Smart Parking System"
+                     class="project-img">
+
+                <div class="project-info">
+
+                    <h3>Smart Parking S<y>stem</h3>
+
+                    <p>
+                        An IoT-based parking management system developed
+                        using ESP32, ultrasonic sensors, IR sensors and LEDs.
+                        It identifies parking slot availability and
+                        provides visual indications to improve parking management.
+                    </p>
+
+                    <div class="tags">
+                        <span>ESP32</span>
+                        <span>Arduino IDE</span>
+                        <span>IR Sensor</span>
+                        <span>IoT</span>
+                    </div>
+
+                    <div class="project-links">
+                       <a href="https://github.com/Boopathi-ab"
+   class="btn btn-outline"
+   target="_blank"
+   rel="noopener noreferrer">
+   GitHub Profile ↗
+</a>
+                    </div>
+                     <a href="https://www.linkedin.com/in/your-profile/"
+                     target="_blank"
+                     class="btn">
+                     LinkedIn ↗
+</a>
+
+                </div>
+            </div>
+
+
+            <!-- PROJECT 2 -->
+
+            <div class="project-card">
+
+                <img src="currency-converter.jpeg"
+                     alt="Currency Converter Project"
+                     class="project-img">
+
+                <div class="project-info">
+
+                    <h3>Currency Converter</h3>
+
+                    <p>
+                        A programming project that converts an entered
+                        amount between selected currencies using predefined
+                        or user-entered exchange rates. It demonstrates
+                        conditional statements, calculations and user interaction.
+                    </p>
+
+                    <div class="tags">
+                        <span>C++</span>
+                        <span>Programming</span>
+                        <span>Mathematics</span>
+                    </div>
+
+                    <div class="project-links">
+                        <a href="#" target="_blank">GitHub ↗</a>
+                        <a href="#" target="_blank">Live Demo ↗</a>
+                    </div>
+
+                </div>
+            </div>
+                 <div class="project-links">
+                       <a href="https://github.com/Boopathi-ab"
+   class="btn btn-outline"
+   target="_blank"
+   rel="noopener noreferrer">
+   GitHub Profile ↗
+</a>
+                    </div>
+                     <a href="https://www.linkedin.com/in/your-profile/"
+                     target="_blank"
+                     class="btn">
+                     LinkedIn ↗
+
+            <!-- PROJECT 3 -->
+
+            <div class="project-card">
+
+                <img src="emergency-light.jpg"
